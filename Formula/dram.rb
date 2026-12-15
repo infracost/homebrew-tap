@@ -37,9 +37,8 @@ class Dram < Formula
       Run setup to find your agents and choose what to review:
         dram setup
 
-      To add the Claude Code plugin:
-        claude plugin marketplace add #{opt_libexec}
-        claude plugin install dram@dram
+      To add the Claude Code plugin, or update it after an upgrade:
+        dram plugin install
     EOS
   end
 
