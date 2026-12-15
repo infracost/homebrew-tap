@@ -1,28 +1,28 @@
 class Dram < Formula
   desc "Review your local AI coding agent history"
   homepage "https://github.com/infracost/dram"
-  version "0.1.0"
+  version "0.1.1"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://releases.infracost.io/dram/darwin/arm64/v0.1.0/dram-darwin-arm64.tar.gz"
-      sha256 "d561532078221c55a49d2be63d9585c64c5cba0438e81720e53ee8b3770e2a44"
+      url "https://releases.infracost.io/dram/darwin/arm64/v0.1.1/dram-darwin-arm64.tar.gz"
+      sha256 "2c9fa2f77566233620ce76fc006871d4067ece404e84700dfdcd6e4c65abc178"
     end
     on_intel do
-      url "https://releases.infracost.io/dram/darwin/amd64/v0.1.0/dram-darwin-amd64.tar.gz"
-      sha256 "d8b8ff508fda96b4dbf64e33cf94434bdcffa342a4728e3d794acbc3111858a8"
+      url "https://releases.infracost.io/dram/darwin/amd64/v0.1.1/dram-darwin-amd64.tar.gz"
+      sha256 "9ddf9e5d53489fafc1b0007dea77943c1b6b67c70fc1341eaef8e21718eb5391"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://releases.infracost.io/dram/linux/arm64/v0.1.0/dram-linux-arm64.tar.gz"
-      sha256 "1f40fb565a60b794cce2f5bd3de60a90037757d2e7f26b7937645edf9de6e067"
+      url "https://releases.infracost.io/dram/linux/arm64/v0.1.1/dram-linux-arm64.tar.gz"
+      sha256 "8dd2c82e8a1391f294c85d3dc0a6839c97a26a20ed55922c46b4cc1e698c7687"
     end
     on_intel do
-      url "https://releases.infracost.io/dram/linux/amd64/v0.1.0/dram-linux-amd64.tar.gz"
-      sha256 "12549c0301098a9e822131ffb580a7056971221f438500d4d454292768b81e22"
+      url "https://releases.infracost.io/dram/linux/amd64/v0.1.1/dram-linux-amd64.tar.gz"
+      sha256 "ef5679c24081f8d4ec371bd04a2e440596ba47cd02a23c112b57d393787fb388"
     end
   end
 
