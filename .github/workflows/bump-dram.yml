@@ -89,8 +89,9 @@ jobs:
           fi
           # master requires signed commits; GitHub signs commits made through the API.
           HEAD_SHA="$(git rev-parse HEAD)"
-          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" --silent 2>/dev/null || true
-          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$HEAD_SHA" --silent
+          # Reset a branch left by a closed PR; a create right after a delete can fail with 422.
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" -f sha="$HEAD_SHA" -F force=true --silent 2>/dev/null ||
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$HEAD_SHA" --silent
           jq -n \
             --arg repository "$GITHUB_REPOSITORY" \
             --arg branch "$BRANCH" \
