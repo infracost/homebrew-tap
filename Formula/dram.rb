@@ -7,22 +7,22 @@ class Dram < Formula
   on_macos do
     on_arm do
       url "https://releases.infracost.io/dram/darwin/arm64/v0.1.0/dram-darwin-arm64.tar.gz"
-      sha256 "SHA_DARWIN_ARM64"
+      sha256 "d561532078221c55a49d2be63d9585c64c5cba0438e81720e53ee8b3770e2a44"
     end
     on_intel do
       url "https://releases.infracost.io/dram/darwin/amd64/v0.1.0/dram-darwin-amd64.tar.gz"
-      sha256 "SHA_DARWIN_AMD64"
+      sha256 "d8b8ff508fda96b4dbf64e33cf94434bdcffa342a4728e3d794acbc3111858a8"
     end
   end
 
   on_linux do
     on_arm do
       url "https://releases.infracost.io/dram/linux/arm64/v0.1.0/dram-linux-arm64.tar.gz"
-      sha256 "SHA_LINUX_ARM64"
+      sha256 "1f40fb565a60b794cce2f5bd3de60a90037757d2e7f26b7937645edf9de6e067"
     end
     on_intel do
       url "https://releases.infracost.io/dram/linux/amd64/v0.1.0/dram-linux-amd64.tar.gz"
-      sha256 "SHA_LINUX_AMD64"
+      sha256 "12549c0301098a9e822131ffb580a7056971221f438500d4d454292768b81e22"
     end
   end
 
