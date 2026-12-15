@@ -1,0 +1,49 @@
+class Dram < Formula
+  desc "Review your local AI coding agent history"
+  homepage "https://github.com/infracost/dram"
+  version "0.1.0"
+  license "Apache-2.0"
+
+  on_macos do
+    on_arm do
+      url "https://releases.infracost.io/dram/darwin/arm64/v0.1.0/dram-darwin-arm64.tar.gz"
+      sha256 "SHA_DARWIN_ARM64"
+    end
+    on_intel do
+      url "https://releases.infracost.io/dram/darwin/amd64/v0.1.0/dram-darwin-amd64.tar.gz"
+      sha256 "SHA_DARWIN_AMD64"
+    end
+  end
+
+  on_linux do
+    on_arm do
+      url "https://releases.infracost.io/dram/linux/arm64/v0.1.0/dram-linux-arm64.tar.gz"
+      sha256 "SHA_LINUX_ARM64"
+    end
+    on_intel do
+      url "https://releases.infracost.io/dram/linux/amd64/v0.1.0/dram-linux-amd64.tar.gz"
+      sha256 "SHA_LINUX_AMD64"
+    end
+  end
+
+  def install
+    # The Claude Code plugin runs the dram in its own bin folder, so keep the bundle together.
+    libexec.install Dir["*"], ".claude-plugin"
+    bin.install_symlink libexec/"plugin/bin/dram"
+  end
+
+  def caveats
+    <<~EOS
+      Run setup to find your agents and choose what to review:
+        dram setup
+
+      To add the Claude Code plugin:
+        claude plugin marketplace add #{opt_libexec}
+        claude plugin install dram@dram
+    EOS
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/dram --version")
+  end
+end
