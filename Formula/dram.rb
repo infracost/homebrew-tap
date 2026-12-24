@@ -36,9 +36,6 @@ class Dram < Formula
     <<~EOS
       Run setup to find your agents and choose what to review:
         dram setup
-
-      To add the Claude Code plugin, or update it after an upgrade:
-        dram plugin install
     EOS
   end
 
